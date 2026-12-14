@@ -10,9 +10,15 @@
 
 ## 安装和第一次使用
 
-1. 需要 macOS 14 或更高版本。预编译包面向 **Apple Silicon**。从 [Releases](https://github.com/ygd-git/SymbolNotch/releases) 下载 `SymbolNotch.app.zip` 和 `SHA256SUMS`。如果尚未列出正式版本，请按下方说明从源码构建。
-2. 在两份下载文件所在的目录运行 `shasum -a 256 -c SHA256SUMS`。确认来源和校验结果后，解压并把应用放到固定目录。这是 ad-hoc 临时签名构建，未经 Apple 公证；若 macOS 阻止打开，可选择自行构建，不要关闭系统安全保护。
-3. 启动后在菜单栏找到 `∪`，复制 `∈` 或 `[1, 10)` 即可试用。默认只监听复制；划词和彩蛋需要单独开启。首次划词需用户本人授予辅助功能权限，临时签名更新后可能需要重新授权。
+**[下载 DMG 安装包](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg)** · [ZIP 备用下载](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.app.zip) · [SHA256SUMS](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SHA256SUMS)
+
+适用于 macOS 14 及以上的 Apple Silicon Mac。
+
+1. 下载上方的 **`SymbolNotch.dmg`**，打开磁盘映像，将 `SymbolNotch.app` 拖到 `Applications`（应用程序），然后推出磁盘映像。也可下载 `SymbolNotch.app.zip`，解压后将应用移至「应用程序」。两种方式任选一种，无需编译。
+2. 从「应用程序」启动 SymbolNotch，点击菜单栏 `∪`，复制 `A ∩ B = ∅` 试用。划词默认关闭，需要辅助功能权限，升级后可能需要重新授权。
+3. 此构建为临时签名，未经 Apple 公证。如果仅提示无法验证开发者，请先确认文件来自本仓库并核对 `SHA256SUMS`。确认信任后，尝试打开一次，再到「系统设置 → 隐私与安全性」查找该应用的「仍要打开」选项。若提示文件损坏、存在恶意软件或校验不符，请停止安装。
+
+可选校验：在下载目录运行 `shasum -a 256 SymbolNotch.dmg`，将结果与 `SHA256SUMS` 中同名文件的值对比。使用 ZIP 时将命令中的文件名换为 `SymbolNotch.app.zip`。
 
 ## 核心功能
 
@@ -72,7 +78,7 @@ open dist/SymbolNotch.app
 
 SymbolNotch is a native macOS menu bar utility for reading math and logic symbols without leaving your editor. Copy `∈`, `[1, 10)` or `A ∩ B = ∅` to see a short explanation and a diagram at the top of your display. **The app UI and explanations are in Chinese.** A hardware notch is not required.
 
-Requires macOS 14+. [Release builds](https://github.com/ygd-git/SymbolNotch/releases) target Apple Silicon and are ad-hoc signed, not notarized by Apple. You can also build with Swift 6 using `./scripts/build-app.sh`. The app processes text locally. Selection monitoring (requires Accessibility permission) and custom image cards are opt-in. No personal packs are included. See [Privacy](PRIVACY.md) and [License](LICENSE).
+Requires macOS 14+. [Release builds](https://github.com/ygd-git/SymbolNotch/releases) target Apple Silicon and are ad-hoc signed, not notarized by Apple. [Download the DMG](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg), open it and drag SymbolNotch to Applications. No compilation is required. The app processes text locally. Selection monitoring (requires Accessibility permission) and custom image cards are opt-in. No personal packs are included. See [Privacy](PRIVACY.md) and [License](LICENSE).
 
 ## 贡献与发布
 

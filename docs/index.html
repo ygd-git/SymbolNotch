@@ -19,8 +19,8 @@
 <div class="overline">macOS 14+　·　Apple Silicon　·　MIT 开源</div>
 <h1>划一下，<span>看懂数学符号。</span></h1>
 <p>复制或选中一个符号，图解就出现在屏幕顶部。不用切窗口，也不用记读音。</p>
-<div class="actions"><a class="btn primary" id="release" href="https://github.com/ygd-git/SymbolNotch/releases/latest"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>版本与下载</a><a class="btn" href="#demo">试试符号速查 ↓</a></div>
-<div class="small">应用离线运行 · 无需账号 · <a href="#install">安装与签名说明</a></div>
+<div class="actions"><a class="btn primary" id="release" href="https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>下载 DMG</a><a class="btn" href="#demo">试试符号速查 ↓</a></div>
+<div class="small"><a href="https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.app.zip">ZIP 备用下载</a> · <a href="#install">安装与签名说明</a> · <a href="https://github.com/ygd-git/SymbolNotch/releases/latest">版本记录 ↗</a></div>
 </header>
 <main>
 <section class="desktop" id="demo" aria-label="网页交互演示，不读取剪贴板">
@@ -50,7 +50,11 @@
 </section>
 <section class="features" aria-label="功能"><div><b>∈</b><h3>看图，不靠猜</h3><p>是元素属于集合，还是集合包含集合？27 个内置词条提供图解、读法和代码示例，还能拆解短公式。</p></div><div><b>⌘ C</b><h3>不打断手头的事</h3><p>默认复制触发，也可开启划词。提示卡不抢焦点，鼠标移入就暂停，移开后自动淡出。</p></div><div><b>✳</b><h3>正经，至少默认如此</h3><p>导入自己的 Markdown 或表格词库。想玩点别的？打开彩蛋实验室，给关键词配张图，多个命中也能轮播。</p></div></section>
 <section class="faq" id="help"><h2>常见问题</h2><div>
-<details id="install"><summary>如何安装？为什么 macOS 提示无法验证？</summary><p>在 <a href="https://github.com/ygd-git/SymbolNotch/releases">GitHub Releases</a> 下载正式版 ZIP 和 SHA256SUMS，在同一目录运行 <code>shasum -a 256 -c SHA256SUMS</code> 核验后解压。应用采用临时签名，未经 Apple 公证。如果还没有正式版，或者系统阻止打开，请按 <a href="https://github.com/ygd-git/SymbolNotch#构建与运行">源码构建指南</a> 自行构建。无需关闭系统安全保护。</p></details>
+<details id="install"><summary>如何安装？为什么 macOS 提示无法验证？</summary>
+<p><strong>1. 下载并拖入。</strong> 打开 <a href="https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg">SymbolNotch.dmg</a>，把 SymbolNotch 拖到 Applications（应用程序），再推出磁盘映像。也可以<a href="https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.app.zip">下载 ZIP</a>，解压后移到「应用程序」。任选一种，无需编译。</p>
+<p><strong>2. 打开应用。</strong> 从「应用程序」启动 SymbolNotch，找到菜单栏的 ∪，复制 <code>A ∩ B = ∅</code> 试试。默认复制触发，划词功能需要单独授权。</p>
+<p><strong>3. 遇到无法验证开发者的提示？</strong> 当前版本是临时签名，未经 Apple 公证。请先核实来源和校验值。确认信任后，尝试打开一次，再到「系统设置 → 隐私与安全性」查找 SymbolNotch 的「仍要打开」选项。若提示文件损坏、存在恶意软件或校验不符，请停止安装。</p>
+<p>可选校验：在下载目录运行 <code>shasum -a 256 SymbolNotch.dmg</code>，对比 <a href="https://github.com/ygd-git/SymbolNotch/releases/latest/download/SHA256SUMS">SHA256SUMS</a> 中同名文件的值。ZIP 用户请将命令中的文件名换成 <code>SymbolNotch.app.zip</code>。</p></details>
 <details><summary>没有刘海的 Mac 和外接显示器能用吗？</summary><p>能。卡片会显示在屏幕顶部中央。启动后，点击菜单栏的 ∪ 即可打开设置和符号库。</p></details>
 <details><summary>会保存我复制的内容吗？</summary><p>不会保存剪贴板历史。识别在本机完成，应用无需联网。划词默认关闭，开启后需要辅助功能权限，更新后可能需要重新授权。共享屏幕前可以暂停监听。<a href="https://github.com/ygd-git/SymbolNotch/blob/main/PRIVACY.md">阅读隐私说明 ↗</a></p></details>
 <details><summary>我可以添加自己的符号吗？</summary><p>可以。在「设置与符号库」里新增词条，也可以批量导入 Markdown、CSV、TSV 或 JSON。自定义符号、彩蛋和配图只保存在你的 Mac 上。</p></details>
@@ -66,6 +70,7 @@ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
   ['glyph','name','meaning','expression'].forEach((id,n)=>document.getElementById(id).textContent=examples[i][n]);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.card').animate([{opacity:.25,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
 }));
+document.querySelector('a[href="#install"]').addEventListener('click',()=>{document.getElementById('install').open=true});
 function showInstall(){if(location.hash==='#install')document.getElementById('install').open=true}
 addEventListener('hashchange',showInstall);showInstall();
 </script>
