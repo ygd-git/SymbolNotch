@@ -8,6 +8,10 @@
 
 复制 `A ∩ B = ∅`，屏幕顶部就会显示交集的图解。你可以在卡片内切换到空集，读完后它会自行淡出。无需切换窗口，也无需注册账号。没有刘海的屏幕同样可用。
 
+[![观看 33 秒演示：复制数学符号，在屏幕顶部查看图解](docs/demo-cover.jpg)](https://ygd-git.github.io/SymbolNotch/#video)
+
+[▶ 看 33 秒演示](https://ygd-git.github.io/SymbolNotch/#video) · [直接播放 MP4（6.7 MiB）](https://ygd-git.github.io/SymbolNotch/symbolnotch-demo.mp4)
+
 ## 安装和第一次使用
 
 **[下载 DMG 安装包](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg)** · [ZIP 备用下载](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.app.zip) · [SHA256SUMS](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SHA256SUMS)

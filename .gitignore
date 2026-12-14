@@ -21,4 +21,8 @@ dist/
 *.jpeg
 *.webp
 *.png
+*.mp4
 !docs/icon.png
+!docs/demo-cover.jpg
+!docs/demo-poster.jpg
+!docs/symbolnotch-demo.mp4
