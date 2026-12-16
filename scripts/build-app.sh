@@ -5,8 +5,6 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="SymbolNotch"
 DIST_DIR="${DIST_DIR:-$ROOT_DIR/dist}"
 APP_BUNDLE="$DIST_DIR/$APP_NAME.app"
-ICONSET_DIR="$ROOT_DIR/.build/AppIcon.iconset"
-BASE_PNG="$ROOT_DIR/.build/AppIcon-1024.png"
 
 cd "$ROOT_DIR"
 
@@ -22,16 +20,14 @@ if [[ ! -x "$BIN_PATH" ]]; then
   exit 1
 fi
 
-echo "3) Generating AppIcon.icns..."
-rm -rf "$ICONSET_DIR" "$BASE_PNG"
-mkdir -p "$ICONSET_DIR"
-swift "$ROOT_DIR/scripts/generate-icon.swift" "$BASE_PNG"
-
-for sz in 16 32 128 256 512; do
-  sips -z "$sz" "$sz" "$BASE_PNG" --out "$ICONSET_DIR/icon_${sz}x${sz}.png" >/dev/null
-  sz2=$((sz * 2))
-  sips -z "$sz2" "$sz2" "$BASE_PNG" --out "$ICONSET_DIR/icon_${sz}x${sz}@2x.png" >/dev/null
-done
+echo "3) Importing the 符号岛 AppIcon.icns..."
+# 品牌图标：仓库内的矢量友好位图与多尺寸 ICNS（docs/AppIcon.icns）。
+# 早期版本由 scripts/generate-icon.swift 生成临时 SVG 版图标；自 2.5 起使用「符号岛」新标。
+ICON_SOURCE="$ROOT_DIR/docs/AppIcon.icns"
+if [[ ! -s "$ICON_SOURCE" ]]; then
+  echo "Error: missing $ICON_SOURCE" >&2
+  exit 1
+fi
 
 echo "4) Assembling $APP_BUNDLE..."
 rm -rf "$APP_BUNDLE"
@@ -39,7 +35,7 @@ mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
 
 cp "$BIN_PATH" "$APP_BUNDLE/Contents/MacOS/$APP_NAME"
 chmod +x "$APP_BUNDLE/Contents/MacOS/$APP_NAME"
-iconutil -c icns "$ICONSET_DIR" -o "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+cp "$ICON_SOURCE" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
 
 cat > "$APP_BUNDLE/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -59,13 +55,13 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<'PLIST'
     <key>CFBundleName</key>
     <string>SymbolNotch</string>
     <key>CFBundleDisplayName</key>
-    <string>SymbolNotch</string>
+    <string>符号岛</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>2.4.0</string>
+    <string>2.5.0</string>
     <key>CFBundleVersion</key>
-    <string>7</string>
+    <string>8</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>

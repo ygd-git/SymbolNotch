@@ -29,7 +29,8 @@ struct AboutPane: View {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 66, height: 66)
                     VStack(alignment: .leading, spacing: 5) {
                         HStack(alignment: .firstTextBaseline) {
-                            Text("SymbolNotch").font(.system(size: 23, weight: .bold, design: .rounded))
+                            Text("符号岛").font(.system(size: 24, weight: .bold, design: .rounded))
+                            Text("SymbolNotch").font(.callout.weight(.medium)).foregroundStyle(.secondary)
                             Text(center.installed).font(.callout.monospacedDigit()).foregroundStyle(.secondary)
                         }
                         Text("一个正经的 macOS 办公效率工具。至少默认情况下是。")
@@ -145,7 +146,7 @@ struct UpdateView: View {
                 progress("正在下载 \(release.version) 并校验 SHA-256…")
             case .verified(let url):
                 status("checkmark.shield.fill", .green, "已校验 \(url.lastPathComponent)，保存在下载文件夹。")
-                Text("在访达中打开这个磁盘映像，退出正在运行的 SymbolNotch，再将新版拖入「应用程序」并重新启动。升级后划词可能需要重新授权。")
+                Text("在访达中打开这个磁盘映像，先在菜单栏退出正在运行的符号岛，再将新版拖入「应用程序」并重新启动。升级后划词可能需要重新授权。")
                     .fixedSize(horizontal: false, vertical: true)
                 Text("SHA-256 仅核对文件完整性。此应用使用临时签名，未经 Apple 公证。")
                     .font(.caption).foregroundStyle(.secondary)

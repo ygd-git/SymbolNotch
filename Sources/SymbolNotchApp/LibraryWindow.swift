@@ -157,8 +157,8 @@ struct LibraryWindow: View {
             HStack(spacing: 9) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 38, height: 38)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("SymbolNotch").font(.system(size: 14, weight: .bold, design: .rounded))
-                    Text("符号速查  /  \(controller.updates.installed)").font(.caption).foregroundStyle(.secondary)
+                    Text("符号岛").font(.system(size: 15, weight: .bold, design: .rounded))
+                    Text("SymbolNotch  /  \(controller.updates.installed)").font(.caption).foregroundStyle(.secondary)
                 }
             }.padding(.vertical, 19).padding(.leading, 3)
             navItem(nil, "全部符号", "square.grid.2x2")

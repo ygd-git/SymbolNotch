@@ -33,8 +33,11 @@ struct MenuBarPopoverView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("SymbolNotch")
-                        .font(.system(size: 13.5, weight: .bold))
+                    Text("符号岛").font(.system(size: 14, weight: .bold, design: .rounded))
+                    Text("SymbolNotch · 一个正经的 macOS 办公效率工具")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
                     HStack(spacing: 5) {
                         Circle()
                             .fill(controller.monitoringActive ? Color.green : Color.secondary)

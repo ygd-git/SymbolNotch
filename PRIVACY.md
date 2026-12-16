@@ -1,6 +1,6 @@
 # 隐私说明 · Privacy
 
-SymbolNotch 默认离线。数学符号、SQL 和彩蛋识别都在 Mac 本机完成，无需账号或网络，不使用第三方分析服务。SQL 图解使用内置示例，不连接数据库，也不执行输入的 SQL。
+符号岛（SymbolNotch）默认离线。数学符号、SQL 和彩蛋识别都在 Mac 本机完成，无需账号或网络，不使用第三方分析服务。SQL 图解使用内置示例，不连接数据库，也不执行输入的 SQL。
 
 - **复制**：默认开启，检测剪贴板变化后读取普通文本用于本地匹配。跳过标有隐私、瞬时或自动生成类型的内容；不是每个应用都会正确标注敏感文本。不会把剪贴板或选文历史写入文件。
 - **划词**：默认关闭。仅当你开启并授权辅助功能时，应用才尝试读取前台应用提供的选中文本。无需模拟复制，不会收集按键；安全输入及可识别的安全文本框会跳过。第三方自绘控件的敏感内容无法保证全部识别。可在系统设置中撤销辅助功能权限。
@@ -17,7 +17,7 @@ SymbolNotch 默认离线。数学符号、SQL 和彩蛋识别都在 Mac 本机�
 
 ## English
 
-SymbolNotch works offline by default. It matches math symbols, SQL terms and image cards on your Mac without an account or third-party analytics. SQL diagrams use built-in examples. The app never connects to a database or executes SQL.
+符号岛（SymbolNotch）works offline by default. It matches math symbols, SQL terms and image cards on your Mac without an account or third-party analytics. SQL diagrams use built-in examples. The app never connects to a database or executes SQL.
 
 - **Clipboard and selection:** Clipboard monitoring is on by default. The app skips items marked as private, transient or automatically generated, but not all apps flag sensitive text. Selection monitoring is off by default and requires your consent and Accessibility permission, which you can revoke in System Settings. The app does not simulate copying or log keystrokes. It skips secure input and recognized secure fields, but custom controls may not be recognizable. No clipboard or selection history is written to disk.
 - **Visibility and storage:** Cards can appear in screen recordings and screen sharing. Pause monitoring before sharing your screen or handling sensitive data. Manually copying a symbol writes it to the clipboard. Preferences are stored locally; custom dictionaries, backups and image packs are stored in `~/.config/SymbolNotch/`. Short-lived fingerprints of matches, rule IDs and timestamps used to suppress duplicates are discarded on quit.

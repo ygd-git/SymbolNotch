@@ -1,6 +1,8 @@
-<img src="docs/icon.png" width="86" alt="SymbolNotch 应用图标">
+<img src="docs/icon.png" width="86" alt="符号岛应用图标">
 
-# SymbolNotch
+# 符号岛 · SymbolNotch
+
+> **一座藏在屏幕顶部的小岛。有数学，有代码，还有一点不正经。**
 
 **划一下，看懂数学符号和 SQL。** 一个正经的 macOS 办公效率工具。至少默认情况下是。
 
@@ -16,7 +18,7 @@
 
 **[下载 DMG 安装包](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg)** · [ZIP 备用下载](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.app.zip) · [SHA256SUMS](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SHA256SUMS)
 
-适用于 macOS 14 及以上的 Apple Silicon Mac。
+适用于 macOS 14 及以上的 Apple Silicon Mac。应用在「应用程序」和菜单栏中显示为 **符号岛**，仓库、安装包文件名与 Bundle ID 仍为 `SymbolNotch`，不影响旧版升级。
 
 1. 下载上方的 **`SymbolNotch.dmg`**，打开磁盘映像，将 `SymbolNotch.app` 拖到 `Applications`（应用程序），然后推出磁盘映像。也可下载 `SymbolNotch.app.zip`，解压后将应用移至「应用程序」。两种方式任选一种，无需编译。
 2. 从「应用程序」启动 SymbolNotch，点击菜单栏 `∪`，复制 `A ∩ B = ∅` 试用。划词默认关闭，需要辅助功能权限，升级后可能需要重新授权。
@@ -46,7 +48,7 @@
 
 ## 构建与运行
 
-需要 macOS、Xcode 16 或更新的 Swift 6 工具链。构建脚本会运行测试，生成 App、图标和 ZIP，并验证临时签名。默认使用本机架构。
+需要 macOS、Xcode 16 或更新的 Swift 6 工具链。构建脚本会运行测试，用仓库内的 `docs/AppIcon.icns` 打包 App、生成 ZIP，并验证临时签名。默认使用本机架构。
 
 ```bash
 git clone https://github.com/ygd-git/SymbolNotch.git
@@ -87,6 +89,11 @@ open dist/SymbolNotch.app
 - 英文关键词忽略大小写和多余空格。短片段限单行 40 字，支持单字段排序、`GROUP BY city`、`COUNT(*)`、`price IS NULL` 等常见形式，不做整条 SQL 解析。部分语法因数据库而异。
 - 不希望选中 `IN`、`LIKE` 等英文词时弹卡，可以在「通用设置」关闭 SQL 识别；仍能在词库手动预览。只关短公式时仍识别完整关键词。
 
+## 2.5 符号岛
+
+- 应用与官网启用中文名 **符号岛（SymbolNotch）** 和新图标：双岛、海浪 `≈`、暖阳，蓝青渐变。图标资源在 `docs/AppIcon.icns`，构建脚本直接打包它；文件、Bundle ID `local.proma.symbol-notch`、更新源和下载直链不变。
+- 窗口标题、菜单栏、关于与反馈和更新窗口改用「符号岛 · SymbolNotch」；已有设置、自定义词库、彩蛋与授权状态不受影响。从 2.4.0 起可直接在应用内检查并安装 2.5.0。
+
 ## 2.4 更新与反馈
 
 - **手动检查**：菜单栏 `∪` →「检查更新」，查看 GitHub 最新稳定版和版本说明。可以选择「跳过这个版本」或 24 小时后提醒。手动检查不受跳过限制。
@@ -98,7 +105,7 @@ open dist/SymbolNotch.app
 
 ## English
 
-SymbolNotch is a native macOS menu bar utility with 67 built-in entries: 27 math and logic symbols and 40 SQL terms. Copy `∈`, `[1, 10)` or `A ∩ B = ∅` to see a short explanation and a diagram at the top of your display. Try `ORDER BY price DESC` to see sample prices sorted from highest to lowest. SymbolNotch never connects to a database or runs SQL. **The app UI and explanations are in Chinese.** A hardware notch is not required.
+符号岛 (SymbolNotch) is a native macOS menu bar utility with 67 built-in entries: 27 math and logic symbols and 40 SQL terms. Copy `∈`, `[1, 10)` or `A ∩ B = ∅` to see a short explanation and a diagram at the top of your display. Try `ORDER BY price DESC` to see sample prices sorted from highest to lowest. SymbolNotch never connects to a database or runs SQL. **The app UI and explanations are in Chinese.** A hardware notch is not required.
 
 Requires macOS 14+. [Release builds](https://github.com/ygd-git/SymbolNotch/releases) target Apple Silicon and are ad-hoc signed, not notarized by Apple. [Download the DMG](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg), open it and drag SymbolNotch to Applications. No compilation is required. The app processes text locally. Selection monitoring (requires Accessibility permission) and custom image cards are opt-in. No personal packs are included. See [Privacy](PRIVACY.md) and [License](LICENSE).
 

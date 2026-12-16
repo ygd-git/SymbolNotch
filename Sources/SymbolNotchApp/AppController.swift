@@ -225,7 +225,7 @@ final class AppController: NSObject, ObservableObject {
             let window = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: 984, height: 642),
                 styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            window.title = "SymbolNotch · 设置与符号库"
+            window.title = "符号岛 · SymbolNotch · 设置与符号库"
             window.isReleasedWhenClosed = false
             let host = NSHostingController(rootView: LibraryWindow(controller: self))
             host.sizingOptions = []
@@ -363,7 +363,7 @@ final class AppController: NSObject, ObservableObject {
         if let button = item.button {
             button.target = self
             button.action = #selector(togglePopover(_:))
-            button.toolTip = "SymbolNotch · 复制数学符号或 SQL，顶部弹出图解"
+            button.toolTip = "符号岛 · SymbolNotch · 复制数学符号或 SQL，顶部弹出图解"
         }
         updateStatusIcon()
 
@@ -380,7 +380,7 @@ final class AppController: NSObject, ObservableObject {
         ]
         button.attributedTitle = NSAttributedString(string: title, attributes: attrs)
         button.appearsDisabled = !monitoringActive
-        button.toolTip = "SymbolNotch · " + monitoringLabel
+        button.toolTip = "符号岛 · SymbolNotch · " + monitoringLabel
     }
 
     @objc private func togglePopover(_ sender: Any?) {

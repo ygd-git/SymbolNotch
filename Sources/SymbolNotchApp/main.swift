@@ -20,8 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appController = AppController()
         controller = appController
         let menu = NSMenu()
-        let appMenu = NSMenu(title: "SymbolNotch")
-        menu.addItem(withTitle: "SymbolNotch", action: nil, keyEquivalent: "").submenu = appMenu
+        let appMenu = NSMenu(title: "符号岛 · SymbolNotch")
+        menu.addItem(withTitle: "符号岛 · SymbolNotch", action: nil, keyEquivalent: "").submenu = appMenu
         appMenu.addItem(withTitle: "关于与反馈…", action: #selector(AppController.showAbout), keyEquivalent: "")
             .target = appController
         appMenu.addItem(withTitle: "检查更新…", action: #selector(AppController.checkUpdates), keyEquivalent: "")
@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appMenu.addItem(withTitle: "设置与符号库…", action: #selector(AppController.showSettings), keyEquivalent: ",")
             .target = appController
         appMenu.addItem(
-            withTitle: "退出 SymbolNotch", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+            withTitle: "退出符号岛", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let edit = NSMenu(title: "编辑")
         menu.addItem(withTitle: "编辑", action: nil, keyEquivalent: "").submenu = edit
         for (title, selectorName, key) in [

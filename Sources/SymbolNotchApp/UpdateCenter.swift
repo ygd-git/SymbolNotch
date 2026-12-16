@@ -169,7 +169,7 @@ final class UpdateCenter: NSObject, ObservableObject, NSWindowDelegate {
         if window == nil {
             let panel = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 514, height: 390),
                 styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-            panel.title = "SymbolNotch · 软件更新"
+            panel.title = "符号岛 · SymbolNotch · 软件更新"
             panel.isReleasedWhenClosed = false
             panel.delegate = self
             let host = NSHostingController(rootView: UpdateView(center: self))
