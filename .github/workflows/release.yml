@@ -21,6 +21,8 @@ jobs:
           [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           ./scripts/build-app.sh
           ./scripts/package-dmg.sh
+          notes=".github/release-notes/$GITHUB_REF_NAME.md"
+          if [[ -s "$notes" ]]; then cp "$notes" dist/changes.md; fi
           cd dist
           version=$(plutil -extract CFBundleShortVersionString raw SymbolNotch.app/Contents/Info.plist)
           test "v$version" = "$GITHUB_REF_NAME"
@@ -33,6 +35,7 @@ jobs:
             dist/SymbolNotch.dmg
             dist/SymbolNotch.app.zip
             dist/SHA256SUMS
+            dist/changes.md
           if-no-files-found: error
           retention-days: 7
   draft:
@@ -51,7 +54,8 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum -c SHA256SUMS
-          cat > notes.md <<'NOTES'
+          if [[ -s changes.md ]]; then cat changes.md > notes.md; printf '\n' >> notes.md; fi
+          cat >> notes.md <<'NOTES'
           ### 安装 · macOS 14+ / Apple Silicon
 
           1. 下载下方的 **`SymbolNotch.dmg`**，打开磁盘映像，将 `SymbolNotch.app` 拖到 `Applications`（应用程序），然后推出磁盘映像。也可下载 `SymbolNotch.app.zip`，解压后将应用移至「应用程序」。两种方式任选一种，无需编译。

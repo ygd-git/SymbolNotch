@@ -29,6 +29,10 @@ struct EntryForm: View {
         _diagram = State(initialValue: entry?.diagram ?? .customBadge)
         _color = State(initialValue: Color(hex: entry?.accentHex ?? "#38BDF8"))
     }
+    private var templates: [DiagramKind] {
+        let sqlTemplate = diagram == .sql || SQLCatalog.entries.contains { $0.symbol == symbol }
+        return DiagramKind.allCases.filter { $0 != .dynamicInterval && ($0 != .sql || sqlTemplate) }
+    }
     private var draft: SymbolEntry {
         let rgb = NSColor(color).usingColorSpace(.sRGB) ?? .systemBlue
         let hex = String(
@@ -60,7 +64,7 @@ struct EntryForm: View {
                 VStack(spacing: 14) {
                     SymbolDiagramView(hit: SymbolHit(entry: draft))
                     Picker("图解模板", selection: $diagram) {
-                        ForEach(DiagramKind.allCases.filter { $0 != .dynamicInterval }, id: \.self) {
+                        ForEach(templates, id: \.self) {
                             Text($0.title).tag($0)
                         }
                     }.labelsHidden().frame(width: 154)

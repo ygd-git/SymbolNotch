@@ -27,14 +27,15 @@ struct LibraryWindow: View {
     private let categories: [(SymbolCategory, String, String)] = [
         (.setTheory, "集合关系", "circle.circle"), (.quantifier, "量词", "checklist"),
         (.logic, "逻辑运算", "arrow.triangle.branch"),
-        (.comparison, "比较关系", "lessthan"), (.aggregate, "聚合与区间", "sum"), (.custom, "我的自定义", "person.crop.circle"),
+        (.comparison, "比较关系", "lessthan"), (.aggregate, "聚合与区间", "sum"),
+        (.sql, "SQL 图解", "tablecells"), (.custom, "我的自定义", "person.crop.circle"),
     ]
     private var visible: [SymbolEntry] {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
         return controller.catalog.filter { e in
             (category == nil || (category == .custom ? e.isCustom : e.category == category))
                 && (term.isEmpty
-                    || ([e.symbol, e.name, e.reading, e.plainMeaning, e.codeExample, e.businessExample]
+                    || ([e.symbol, e.category.rawValue, e.name, e.reading, e.plainMeaning, e.codeExample, e.businessExample]
                         + e.matchTokens).contains { $0.localizedCaseInsensitiveContains(term) })
         }
     }
@@ -45,6 +46,8 @@ struct LibraryWindow: View {
             Divider()
             if controller.showingEggs {
                 EggLab(controller: controller)
+            } else if controller.showingAbout {
+                AboutPane(center: controller.updates)
             } else if general {
                 GeneralPane(controller: controller)
             } else {
@@ -155,15 +158,20 @@ struct LibraryWindow: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 38, height: 38)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("SymbolNotch").font(.system(size: 14, weight: .bold, design: .rounded))
-                    Text("符号速查  /  2.3").font(.caption).foregroundStyle(.secondary)
+                    Text("符号速查  /  \(controller.updates.installed)").font(.caption).foregroundStyle(.secondary)
                 }
             }.padding(.vertical, 19).padding(.leading, 3)
             navItem(nil, "全部符号", "square.grid.2x2")
             Text("分类").font(.caption.bold()).foregroundStyle(.secondary).padding(.top, 18).padding(.horizontal, 10)
                 .padding(.bottom, 3)
-            ForEach(categories, id: \.0) { key, title, icon in navItem(key, title, icon) }
+            ScrollView {
+                VStack(spacing: 4) {
+                    ForEach(categories, id: \.0) { key, title, icon in navItem(key, title, icon) }
+                }
+            }.scrollBounceBehavior(.basedOnSize).frame(maxHeight: 270)
             Spacer()
             Button {
+                controller.showingAbout = false
                 controller.showingEggs = true
                 general = false
             } label: {
@@ -175,10 +183,19 @@ struct LibraryWindow: View {
             }.buttonStyle(.plain)
             Button {
                 controller.showingEggs = false
+                controller.showingAbout = false
                 general = true
             } label: {
                 Label("通用设置", systemImage: "gearshape").frame(maxWidth: .infinity, alignment: .leading).padding(10)
-                    .background(.primary.opacity(general && !controller.showingEggs ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 8))
+                    .background(.primary.opacity(general && !controller.showingEggs && !controller.showingAbout ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 8))
+                    .contentShape(Rectangle())
+            }.buttonStyle(.plain)
+            Button {
+                general = false
+                controller.showAbout()
+            } label: {
+                Label("关于与反馈", systemImage: "info.circle").frame(maxWidth: .infinity, alignment: .leading).padding(10)
+                    .background(.primary.opacity(controller.showingAbout ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 8))
                     .contentShape(Rectangle())
             }.buttonStyle(.plain)
             Divider()
@@ -191,11 +208,12 @@ struct LibraryWindow: View {
         }.padding(.horizontal, 11).padding(.bottom, 8).frame(width: 179).background(.primary.opacity(0.035))
     }
     private func navItem(_ key: SymbolCategory?, _ title: String, _ icon: String) -> some View {
-        let active = !controller.showingEggs && !general && category == key
+        let active = !controller.showingEggs && !controller.showingAbout && !general && category == key
         let count = controller.catalog.filter { key == nil || (key == .custom ? $0.isCustom : $0.category == key) }
             .count
         return Button {
             controller.showingEggs = false
+            controller.showingAbout = false
             category = key
             general = false
             query = ""
@@ -241,7 +259,7 @@ struct LibraryWindow: View {
                                 HStack(spacing: 11) {
                                     Text(e.symbol).font(
                                         .system(size: e.symbol.count > 2 ? 12 : 21, weight: .semibold)
-                                    ).lineLimit(1).minimumScaleFactor(0.6).frame(width: 44, height: 38)
+                                    ).lineLimit(1).minimumScaleFactor(0.6).frame(width: e.category == .sql ? 105 : 44, height: 38)
                                         .foregroundStyle(tint).background(
                                             Color(hex: "#131C2A"), in: RoundedRectangle(cornerRadius: 9))
                                     VStack(alignment: .leading, spacing: 3) {
@@ -291,7 +309,7 @@ struct LibraryWindow: View {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 7) {
                         Text(entry.symbol).font(
-                            .system(size: entry.symbol.count > 2 ? 23 : 39, weight: .medium, design: .rounded)
+                            .system(size: entry.category == .sql ? 19 : (entry.symbol.count > 2 ? 23 : 39), weight: .medium, design: .rounded)
                         ).lineLimit(2).minimumScaleFactor(0.55).foregroundStyle(tint)
                         Text(entry.name).font(.title2.bold()).foregroundStyle(.white)
                         Text(entry.reading).font(.callout).foregroundStyle(.white.opacity(0.7))
@@ -381,8 +399,9 @@ private struct GeneralPane: View {
                     Text("划词默认关闭。开启需授权辅助功能；仅读取前台应用提供的选中文本，不模拟复制、不改写剪贴板。不支持划词的应用请用复制。")
                         .font(.callout).foregroundStyle(.secondary)
                     if !controller.monitoringActive { Text(controller.monitoringLabel).foregroundStyle(.orange) }
-                    Toggle("识别短公式", isOn: $controller.allowShortFormula)
-                    Text("仅本机匹配，不保存选文或剪贴板历史。短公式限单行 40 字，关闭短公式后仍识别单个符号和区间。").font(.callout).foregroundStyle(
+                    Toggle("识别 SQL 关键词", isOn: $controller.allowSQL)
+                    Toggle("识别短公式与 SQL 片段", isOn: $controller.allowShortFormula)
+                    Text("仅本机匹配，限单行 40 字，不保存选文或剪贴板历史。关闭短公式后仍可查单个符号、区间和已启用的 SQL 关键词。").font(.callout).foregroundStyle(
                         .secondary)
                 }
                 Section("顶部提示卡") {

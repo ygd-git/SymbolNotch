@@ -32,6 +32,8 @@ final class AppController: NSObject, ObservableObject {
         triggers = TriggerPolicy()
     }
     var pendingEggImport: URL?
+    let updates = UpdateCenter()
+    @Published var showingAbout = false
     @Published var showingEggs = false
     @Published var eggsEnabled = UserDefaults.standard.bool(forKey: "SymbolNotch.eggs.enabled") {
         didSet {
@@ -119,6 +121,10 @@ final class AppController: NSObject, ObservableObject {
         }
     }
 
+    @Published var allowSQL = !UserDefaults.standard.bool(forKey: "SymbolNotch.sqlDisabled") {
+        didSet { UserDefaults.standard.set(!allowSQL, forKey: "SymbolNotch.sqlDisabled") }
+    }
+
     @Published var allowShortFormula: Bool {
         didSet {
             UserDefaults.standard.set(allowShortFormula, forKey: DefaultsKey.allowShortFormula)
@@ -165,6 +171,7 @@ final class AppController: NSObject, ObservableObject {
     }
 
     func start(demoText: String? = nil, keepOpen: Bool = false) {
+        updates.start()
         notchController.keepOpenForDemo = keepOpen
         syncTriggers()
 
@@ -199,6 +206,17 @@ final class AppController: NSObject, ObservableObject {
         try CustomSymbolStore.save(next, replacing: customEntries, at: libraryURL)
         reloadCatalog()
         if let libraryError { throw LibraryIssue(libraryError) }
+    }
+
+    @objc func showAbout() {
+        showingEggs = false
+        showingAbout = true
+        showSettings()
+    }
+
+    @objc func checkUpdates() {
+        popover.performClose(nil)
+        updates.check()
     }
 
     @objc func showSettings() {
@@ -327,7 +345,7 @@ final class AppController: NSObject, ObservableObject {
         guard isMonitoring, source == .copy ? copyEnabled : (selectionEnabled && selectionTrusted) else { return }
         let now = ProcessInfo.processInfo.systemUptime
         let short = TriggerPolicy.fits(text, limit: 40)
-        let result = short ? matcher.match(text: text, allowShortFormula: allowShortFormula) : nil
+        let result = short ? matcher.match(text: text, allowShortFormula: allowShortFormula, allowSQL: allowSQL) : nil
         // A broader substring match must never displace a real symbol or short formula.
         let hits = eggsEnabled ? eggPolicy.candidates(text, at: now, options: eggOptions, in: eggIndex) : []
         guard result != nil || !hits.isEmpty,
@@ -345,7 +363,7 @@ final class AppController: NSObject, ObservableObject {
         if let button = item.button {
             button.target = self
             button.action = #selector(togglePopover(_:))
-            button.toolTip = "SymbolNotch · 复制数学符号，顶部弹出图解"
+            button.toolTip = "SymbolNotch · 复制数学符号或 SQL，顶部弹出图解"
         }
         updateStatusIcon()
 

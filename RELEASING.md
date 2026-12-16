@@ -6,9 +6,9 @@ GitHub Pages 使用 `main` 分支的 `/docs` 目录，保留 `.nojekyll`。只�
 
 ## 发布一个版本
 
-1. 在 `scripts/build-app.sh` 递增 `CFBundleShortVersionString` 和 `CFBundleVersion`，同步 `LibraryWindow.swift` 中的主次版本及必要文档。保持 Bundle ID 不变；使用独立的 `DIST_DIR` 验收，避免替换正在运行且已授权的应用。
+1. 在 `scripts/build-app.sh` 递增 `CFBundleShortVersionString` 和 `CFBundleVersion`，同步文档，在 `.github/release-notes/vX.Y.Z.md` 写入本版更新内容（不含安装步骤）。工作流将同名文件放在草稿最前面，若文件缺失需手动补齐；新版应用会展示正式 Release 的说明。保持 Bundle ID 不变；使用独立的 `DIST_DIR` 验收，避免替换正在运行且已授权的应用。
 2. 使用 `export DIST_DIR="$(mktemp -d)"` 指定隔离目录，再执行 `./scripts/build-app.sh && ./scripts/package-dmg.sh`。脚本运行测试、打包并只读挂载 DMG，对比 ZIP 内应用和 Applications 快捷方式，再为两个文件生成 SHA256SUMS。核对签名、隐私、安装、符号速查、开关和划词。不要将个人数据或未授权图片提交给仓库。
-3. 将已通过检查的提交合并到 `main`，在该提交打标签。下面以首发为例，不要复用已存在的标签。
+3. 将已通过检查的提交合并到 `main`，在该提交打标签。下面以首发为例，不要复用已存在的标签。版本检查只接受正式的 `vX.Y.Z`，DMG 必须在 32 MiB 以内，附件名和清单格式不得变动。
 
 ```bash
 git tag -a v2.3.0 -m 'SymbolNotch 2.3.0'

@@ -2,9 +2,9 @@
 
 # SymbolNotch
 
-**划一下，看懂数学符号。** 一个正经的 macOS 办公效率工具。至少默认情况下是。
+**划一下，看懂数学符号和 SQL。** 一个正经的 macOS 办公效率工具。至少默认情况下是。
 
-[官网与交互演示](https://ygd-git.github.io/SymbolNotch/) · [版本下载](https://github.com/ygd-git/SymbolNotch/releases) · [隐私说明](PRIVACY.md) · [English](#english) · [MIT](LICENSE)
+[官网与交互演示](https://ygd-git.github.io/SymbolNotch/) · [版本下载](https://github.com/ygd-git/SymbolNotch/releases) · [更新与反馈](#24-更新与反馈) · [隐私说明](PRIVACY.md) · [English](#english) · [MIT](LICENSE)
 
 复制 `A ∩ B = ∅`，屏幕顶部就会显示交集的图解。你可以在卡片内切换到空集，读完后它会自行淡出。无需切换窗口，也无需注册账号。没有刘海的屏幕同样可用。
 
@@ -30,13 +30,14 @@
   - 单符号精确触发：复制 `∪`、`∈`、`∉`、`⊂`、`⊆`、`∩`、`∅`、`∀`、`∃`、`⇒`、`→`、`⇔`、`≠`、`≤`、`≥`、`≈`、`Σ`、`[a, b]`、`(a, b)`、`[a, b)` 等。
   - 短公式自动拆解（≤ 40 字符、单行）：如 `startTime ∈ D2`、`∀ x ∈ list`、`A ∩ B = ∅`，含多个符号时可在卡片内切换标签逐个查看。
   - 动态区间解析：复制 `[00:00, 24:00)` 等真实区间时，数轴图解直接标出具体端点与实心/空心边界。
+- **SQL 图解**：复制 `ORDER BY price DESC`，看示例价格按 `80 元 → 50 元 → 20 元` 降序排列。图解在本机生成，不连接数据库。
 - **防打扰与隐私保护**：自动忽略长文本、多行内容、URL、普通代码 ASCII 比较符（如 `!=` / `>=`），并跳过密码管理器隐私剪贴板类型。
 - **灵动岛交互**：顶边平贴、不抢占键盘焦点；默认 5 秒自动收起，鼠标悬停即暂停倒计时。有刘海屏自动紧贴物理刘海下沿，无刘海外接屏顶部居中平贴。
 - **菜单栏工作台与自定义词库**：点菜单栏 `∪` 图标可搜索全部符号、点击预览、切换时长（3s/5s/8s）、暂停监听，或打开 `~/.config/SymbolNotch/custom-symbols.json` 扩展自定义符号。
 
 ## 2.0 设置与符号库
 
-点击菜单栏 `∪` →「设置与符号库」。从左侧分类或搜索查阅 27 个内置词条，右侧可复制、预览和编辑。新增 `⊃ ⊇ ∋ ∌ ∧ ∨ ¬`：集合 A 包含集合 B（允许相等）写 `A ⊇ B`，集合 A 含有单个元素 x 写 `A ∋ x`。
+点击菜单栏 `∪` →「设置与符号库」。从左侧分类或搜索查阅 67 个内置词条（27 个数学符号、40 个 SQL 词条），右侧可复制、预览和编辑。新增 `⊃ ⊇ ∋ ∌ ∧ ∨ ¬`：集合 A 包含集合 B（允许相等）写 `A ⊇ B`，集合 A 含有单个元素 x 写 `A ∋ x`。
 
 - 新增：填写符号、名称、含义，可另选图解模板、主题色和示例。保存立即生效；修改内置词条会创建自定义版本，移除后恢复内置版本。
 - 批量导入：粘贴 Markdown 表格、Excel 复制的制表符分隔内容，或打开 UTF-8 的 CSV、TSV、Markdown、JSON 文件。每批上限 2 MB、3000 项。无表头按「符号、名称、含义、代码示例（可选）」排列。预览时默认跳过已有项，可切换为覆盖；异常项不会写入。支持「填入示例」试用。
@@ -78,11 +79,32 @@ open dist/SymbolNotch.app
 - **保护**：彩蛋默认限 200 字（40–500 字，含空白）。复制和划词的自动输入另有 8192 字节硬上限；不截断长文进行匹配。只在内存记录时间和规则 ID，已展示的同一彩蛋默认冷却 10 秒（0–120 秒，0 关闭）。
 - 默认在 2 秒内观察到第 3 次普通文本复制时，收起自动彩蛋并暂停复制/划词彩蛋 5 秒；持续高频复制会延长静默。次数（2–10）、窗口（1–10 秒）、静默期（1–60 秒）均可调，也可关闭。按剪贴板轮询实际观察到的文本更新计数，极短时间内多次更新可能合并。隐私标记和应用内复制不计数。保护不关闭数学符号速查，不影响手动预览。
 
+## 2.4 SQL 图解
+
+打开「设置与符号库 → SQL 图解」。复制或选中 `ORDER BY`、`asc`、`desc` 等完整关键词，即可看到示例数据的变化。`ORDER BY price DESC` 只显示一张降序卡；`ORDER BY created_at` 未写方向，默认升序。图解使用示例数据，不会连接数据库或执行 SQL。
+
+- 支持排序、筛选、分组、分页、表连接、集合运算、空值判断、聚合与窗口函数。对照 `WHERE` / `HAVING`、`UNION` / `UNION ALL` 或 `ROW_NUMBER()` / `RANK()` / `DENSE_RANK()` 查看差异。
+- 英文关键词忽略大小写和多余空格。短片段限单行 40 字，支持单字段排序、`GROUP BY city`、`COUNT(*)`、`price IS NULL` 等常见形式，不做整条 SQL 解析。部分语法因数据库而异。
+- 不希望选中 `IN`、`LIKE` 等英文词时弹卡，可以在「通用设置」关闭 SQL 识别；仍能在词库手动预览。只关短公式时仍识别完整关键词。
+
+## 2.4 更新与反馈
+
+- **手动检查**：菜单栏 `∪` →「检查更新」，查看 GitHub 最新稳定版和版本说明。可以选择「跳过这个版本」或 24 小时后提醒。手动检查不受跳过限制。
+- **自动检查**：默认关闭。在「设置与符号库 → 关于与反馈」同意开启后，应用会在启动时或运行期间到期时检查更新，任意 24 小时内最多自动检查一次。
+- **手动安装**：只有点击下载后，应用才会下载安装包并校验 SHA-256。校验通过后按提示手动安装，不会自动替换应用。当前构建为临时签名，未经 Apple 公证，升级后可能需要重新授予辅助功能权限。
+- **网络与隐私**：识别默认离线。应用仅在你手动检查、下载更新或启用自动检查后按需请求 GitHub。网络服务可见 IP 地址等必要信息；应用不上传剪贴板、选文、词库、个人标识或彩蛋。浏览器打开外部链接是单独的网络访问，详见[隐私说明](PRIVACY.md)。
+
+在「关于与反馈」或这里选择 [报告问题](https://github.com/ygd-git/SymbolNotch/issues/new?template=bug_report.yml) · [功能建议](https://github.com/ygd-git/SymbolNotch/issues/new?template=feature_request.yml) · [补充符号](https://github.com/ygd-git/SymbolNotch/issues/new?template=symbol_request.yml)。浏览器会打开 GitHub 表单，可能需要登录。请自行填写并提交，**提交内容会公开**。请用虚构示例，不要附上私人数据，无需截图。
+
 ## English
 
-SymbolNotch is a native macOS menu bar utility for reading math and logic symbols without leaving your editor. Copy `∈`, `[1, 10)` or `A ∩ B = ∅` to see a short explanation and a diagram at the top of your display. **The app UI and explanations are in Chinese.** A hardware notch is not required.
+SymbolNotch is a native macOS menu bar utility with 67 built-in entries: 27 math and logic symbols and 40 SQL terms. Copy `∈`, `[1, 10)` or `A ∩ B = ∅` to see a short explanation and a diagram at the top of your display. Try `ORDER BY price DESC` to see sample prices sorted from highest to lowest. SymbolNotch never connects to a database or runs SQL. **The app UI and explanations are in Chinese.** A hardware notch is not required.
 
 Requires macOS 14+. [Release builds](https://github.com/ygd-git/SymbolNotch/releases) target Apple Silicon and are ad-hoc signed, not notarized by Apple. [Download the DMG](https://github.com/ygd-git/SymbolNotch/releases/latest/download/SymbolNotch.dmg), open it and drag SymbolNotch to Applications. No compilation is required. The app processes text locally. Selection monitoring (requires Accessibility permission) and custom image cards are opt-in. No personal packs are included. See [Privacy](PRIVACY.md) and [License](LICENSE).
+
+Use the menu bar’s **检查更新** to check GitHub for the latest stable release and read its notes. Skip a version or ask for a reminder in 24 hours; manual checks still show skipped versions. Automatic checks are off by default. If enabled under **设置与符号库 → 关于与反馈**, they run when due at launch or while the app is running, at most once per 24 hours. Click to download; the app verifies SHA-256 and guides you through manual installation. You may need to grant Accessibility permission again after upgrading.
+
+Recognition works offline. Update requests expose network metadata such as your IP address, not your clipboard, selections, library, personal identifiers or image cards. Feedback links open public GitHub forms in your browser. You may need to sign in. Fill out and submit the form yourself using fictional examples only.
 
 ## 贡献与发布
 

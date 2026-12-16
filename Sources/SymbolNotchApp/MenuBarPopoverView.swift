@@ -9,7 +9,8 @@ struct MenuBarPopoverView: View {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !query.isEmpty else { return controller.catalog }
         return controller.catalog.filter { entry in
-            entry.symbol.lowercased().contains(query) ||
+            entry.matchTokens.contains { $0.lowercased().contains(query) } ||
+            entry.category.rawValue.lowercased().contains(query) ||
             entry.name.lowercased().contains(query) ||
             entry.reading.lowercased().contains(query) ||
             entry.plainMeaning.lowercased().contains(query) ||
@@ -96,9 +97,12 @@ struct MenuBarPopoverView: View {
                 .padding(.horizontal, 10)
                 .padding(.bottom, 10)
             }
-            .frame(maxHeight: 290)
+            .frame(maxHeight: 270)
 
             Divider()
+
+            UpdateChoice(center: controller.updates)
+                .padding(.horizontal, 10)
 
             // Settings & Custom Dictionary Footer
             VStack(spacing: 9) {
@@ -137,6 +141,12 @@ struct MenuBarPopoverView: View {
                         .lineLimit(1)
                 }
 
+                HStack {
+                    Button { controller.checkUpdates() } label: { Label("检查更新", systemImage: "arrow.triangle.2.circlepath") }
+                    Spacer()
+                    Button { controller.showAbout() } label: { Label("关于与反馈", systemImage: "info.circle") }
+                }.buttonStyle(.link).font(.callout)
+
                 HStack(spacing: 8) {
                     Button { controller.showSettings() } label: {
                         Label("设置与符号库…", systemImage: "gearshape")
@@ -169,7 +179,8 @@ struct MenuBarPopoverView: View {
             Text(entry.symbol)
                 .font(.system(size: entry.symbol.count > 2 ? 12 : 16, weight: .bold, design: .rounded))
                 .foregroundStyle(accent)
-                .frame(width: 44, height: 28)
+                .lineLimit(1).minimumScaleFactor(0.7)
+                .frame(width: entry.category == .sql ? 106 : 44, height: 28)
                 .background(
                     RoundedRectangle(cornerRadius: 7, style: .continuous)
                         .fill(accent.opacity(0.14))

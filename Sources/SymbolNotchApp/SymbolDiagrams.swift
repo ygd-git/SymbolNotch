@@ -113,6 +113,8 @@ struct SymbolDiagramView: View {
                 leftClosed: meta?.leftClosed ?? true,
                 rightClosed: meta?.rightClosed ?? false
             )
+        case .sql:
+            SQLDiagram(entry: hit.entry, accent: accent)
         case .customBadge:
             customBadgeDiagram
         }

@@ -1,0 +1,38 @@
+name: 补充符号
+description: 建议收录数学符号、SQL 词条，或改进已有图解。
+title: "[词条] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后内容会公开。请自行编写虚构示例，不要粘贴私人数据、真实 SQL、个人词库、彩蛋或未获授权的资料。用文字描述图示即可，无需截图。
+  - type: input
+    id: symbol
+    attributes:
+      label: 符号或 SQL 关键词
+      description: 请填写希望识别的文本。
+      placeholder: "例如 ∝"
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: 名称与含义
+      description: 这个符号或关键词表示什么？如果有多种解释，请说明适用的领域或 SQL 方言。
+      placeholder: 例如，正比于。一个量是另一个量的固定倍数。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 使用示例
+      description: 请给出一个短公式或虚构的 SQL 片段，并说明怎样理解它。
+      placeholder: 例如，y ∝ x 表示 y = kx，其中 k 为非零常数。
+    validations:
+      required: true
+  - type: textarea
+    id: diagram
+    attributes:
+      label: 图示建议（可选）
+      description: 希望图解突出什么关系或变化？用文字描述即可。
+      placeholder: 例如，画出经过原点的直线 y = 2x，标注 (1, 2) 和 (2, 4)。

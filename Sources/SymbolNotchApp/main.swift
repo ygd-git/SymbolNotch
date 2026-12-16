@@ -22,6 +22,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         let appMenu = NSMenu(title: "SymbolNotch")
         menu.addItem(withTitle: "SymbolNotch", action: nil, keyEquivalent: "").submenu = appMenu
+        appMenu.addItem(withTitle: "关于与反馈…", action: #selector(AppController.showAbout), keyEquivalent: "")
+            .target = appController
+        appMenu.addItem(withTitle: "检查更新…", action: #selector(AppController.checkUpdates), keyEquivalent: "")
+            .target = appController
         appMenu.addItem(withTitle: "设置与符号库…", action: #selector(AppController.showSettings), keyEquivalent: ",")
             .target = appController
         appMenu.addItem(

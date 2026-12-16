@@ -3,13 +3,17 @@ import Foundation
 public struct SymbolMatcher: Sendable {
     public let entries: [SymbolEntry]
     public let maxFormulaLength: Int
+    private let sql: SQLLookup
+    private let nonSQL: [SymbolEntry]
 
     public init(entries: [SymbolEntry] = SymbolCatalog.builtIn, maxFormulaLength: Int = 40) {
         self.entries = entries
+        sql = SQLLookup(entries: entries)
+        nonSQL = entries.filter { $0.category != .sql }
         self.maxFormulaLength = maxFormulaLength
     }
 
-    public func match(text: String, allowShortFormula: Bool = true) -> MatchResult? {
+    public func match(text: String, allowShortFormula: Bool = true, allowSQL: Bool = true) -> MatchResult? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, trimmed.prefix(maxFormulaLength + 1).count <= maxFormulaLength else { return nil }
 
@@ -27,6 +31,11 @@ public struct SymbolMatcher: Sendable {
                 isFormula: false,
                 hits: [SymbolHit(entry: exactEntry)]
             )
+        }
+
+        // Match a whole SQL term or a bounded fragment, never scan arbitrary prose for ASCII words.
+        if allowSQL, let entry = sql.match(trimmed, fragments: allowShortFormula) {
+            return MatchResult(sourceText: trimmed, isFormula: false, hits: [SymbolHit(entry: entry)])
         }
 
         // 3. Exact concrete interval expression (e.g. "[00:00, 24:00)", "(1, 10]", "[D2, D3)")
@@ -55,7 +64,9 @@ public struct SymbolMatcher: Sendable {
         }
 
         // 4b. Extract known symbol tokens (skip generic interval templates already handled above)
-        let formulaEntries = entries.filter { !["[a, b]", "(a, b)", "[a, b)"].contains($0.symbol) }
+        let formulaEntries = nonSQL.filter {
+            !["[a, b]", "(a, b)", "[a, b)"].contains($0.symbol) && !sql.isOverride($0)
+        }
 
         for entry in formulaEntries {
             var earliestIndex: Int?
@@ -92,7 +103,7 @@ public struct SymbolMatcher: Sendable {
     private func exactEntryMatch(for trimmed: String) -> SymbolEntry? {
         let normalized = trimmed.replacingOccurrences(of: " ", with: "")
         if normalized == "(a,b]" { return nil }
-        for entry in entries {
+        for entry in nonSQL {
             if entry.symbol == trimmed {
                 return entry
             }
@@ -135,6 +146,9 @@ public struct SymbolMatcher: Sendable {
 
             // Reject function calls like func(a, b) where an identifier immediately precedes '('
             if leftBracket == "(", match.range.location > 0 {
+                let prefix = nsText.substring(to: match.range.location)
+                // An IN list is not a mathematical open interval, including when SQL is disabled.
+                if prefix.range(of: #"(?i)\b(?:IN|COALESCE|NULLIF)\s*$"#, options: .regularExpression) != nil { continue }
                 let prevScalar = nsText.substring(with: NSRange(location: match.range.location - 1, length: 1))
                 if prevScalar.range(of: #"[A-Za-z0-9_]"#, options: .regularExpression) != nil {
                     continue

@@ -6,6 +6,7 @@ public enum SymbolCategory: String, Codable, CaseIterable, Sendable {
     case logic = "逻辑"
     case comparison = "比较"
     case aggregate = "聚合与区间"
+    case sql = "SQL"
     case custom = "自定义"
 }
 
@@ -38,6 +39,7 @@ public enum DiagramKind: String, Codable, CaseIterable, Sendable {
     case openInterval
     case halfOpenInterval
     case dynamicInterval
+    case sql
     case customBadge
 
     public var title: String {
@@ -70,6 +72,7 @@ public enum DiagramKind: String, Codable, CaseIterable, Sendable {
         case .openInterval: "开区间"
         case .halfOpenInterval: "半开区间"
         case .dynamicInterval: "动态区间"
+        case .sql: "SQL 数据图解"
         case .customBadge: "自定义徽章"
         }
     }

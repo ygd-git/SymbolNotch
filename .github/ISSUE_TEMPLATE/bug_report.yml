@@ -1,0 +1,49 @@
+name: 报告问题
+description: 报告识别、显示、安装或更新中遇到的问题。
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后内容会公开。请只用虚构示例，不要粘贴私人剪贴板内容、选文、真实 SQL、词库、彩蛋、账户信息或完整日志。无需截图。
+  - type: input
+    id: app-version
+    attributes:
+      label: SymbolNotch 版本
+      description: 可在「设置与符号库 → 关于与反馈」查看。若无法启动，请写下载的版本号或“不确定”。
+      placeholder: "例如 2.4.0"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS 版本
+      description: 在苹果菜单 →「关于本机」查看，只填写系统版本号。
+      placeholder: "例如 15.5"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请按顺序写下操作。涉及识别时请说明是复制还是划词。
+      placeholder: |
+        1. 在文本编辑中输入 A ∩ B = ∅。
+        2. 复制整行。
+        3. 点击卡片上的 ∅。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+      description: 完成这些操作后，你希望看到什么？
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 实际发生了什么？如果偶尔出现，请说明大致频率。
+    validations:
+      required: true

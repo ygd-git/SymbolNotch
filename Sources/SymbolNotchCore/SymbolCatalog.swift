@@ -331,7 +331,7 @@ public enum SymbolCatalog {
             businessExample: "[00:00, 24:00) 表示 >= 00:00 且 < 24:00",
             accentHex: "#A78BFA"
         )
-    ]
+    ] + SQLCatalog.entries
 
     public static let dynamicIntervalTemplate = SymbolEntry(
         id: "dynamic-interval",
